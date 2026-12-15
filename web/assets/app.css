@@ -1,0 +1,144 @@
+/* Caterer per-plate cost & quote engine — the few components the shared kit
+   does not carry: the DRAFT stamp, the price ladder, the per-dish derivation
+   blocks, the bill-of-materials editor and the tax cards. Everything is built
+   from the kit's own tokens so light and dark both work without a second set
+   of colours. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 6px; font-size: .98rem; }
+.panel h4.sub { margin: 20px 0 6px; font-size: .9rem; }
+.panel > p.hint, .panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 78ch; margin: 0 0 12px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+
+.empty { font-size: .9rem; color: var(--ink-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+/* ---- the DRAFT stamp: structurally blocking, not a footnote ---- */
+.stamp { border-radius: var(--radius); padding: 16px 18px; margin: 0 0 18px;
+  border: 1px solid color-mix(in srgb, var(--bad) 45%, var(--line));
+  background: color-mix(in srgb, var(--bad) 8%, var(--surface)); }
+.stamp.ok { border-color: color-mix(in srgb, var(--ok) 40%, var(--line));
+  background: color-mix(in srgb, var(--ok) 7%, var(--surface)); }
+.stamp .hd { font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; color: var(--bad); }
+.stamp.ok .hd { color: var(--ok); }
+.stamp p { margin: 6px 0 0; font-size: .88rem; color: var(--ink-2); }
+.stamp ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.stamp li { font-size: .86rem; color: var(--ink-2); padding: 7px 0; border-top: 1px solid var(--line); }
+.stamp li::before { content: "▸ "; color: var(--bad); }
+.stamp.warn { border-color: color-mix(in srgb, var(--warn) 40%, var(--line));
+  background: color-mix(in srgb, var(--warn) 7%, var(--surface)); }
+.stamp.warn .hd { color: var(--warn); }
+.stamp.warn li::before { color: var(--warn); }
+
+/* ---- counts strip ---- */
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+.counts .c { flex: 1 1 128px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-2); padding: 10px 12px; }
+.counts .c .n { font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.counts .c .l { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.counts .c.red { border-left: 3px solid var(--bad); }
+.counts .c.red .n { color: var(--bad); }
+.counts .c.green { border-left: 3px solid var(--ok); }
+.counts .c.green .n { color: var(--ok); }
+.counts .c.accent { border-left: 3px solid var(--tool); }
+.counts .c.accent .n { color: var(--tool-text); }
+
+/* ---- chips ---- */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono);
+  font-size: .7rem; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.chip.red { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+.chip.amber { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.chip.green { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+
+/* ---- tables ---- */
+.tablewrap { overflow-x: auto; }
+table.board { min-width: 760px; }
+table.board td.mono, table.breakdown td.mono { font-family: var(--mono); font-size: .8rem; }
+table.board td .sub2 { display: block; font-size: .76rem; color: var(--ink-3); }
+table.board tr.bad td { background: color-mix(in srgb, var(--bad) 7%, transparent); }
+table.board td.acts { white-space: nowrap; }
+table.board button, table.bom button { font: inherit; font-size: .76rem; cursor: pointer; padding: 4px 9px;
+  border-radius: 7px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+table.board button:hover, table.bom button:hover { color: var(--ink); border-color: var(--ink-3); }
+table.board button.danger:hover, table.bom button.danger:hover { color: var(--bad); border-color: var(--bad); }
+
+/* the price ladder: one row per step from bill of materials to total */
+#quote-ladder td.step { color: var(--ink-3); font-size: .82rem; }
+#quote-ladder tr.hi td { font-weight: 700; }
+#quote-ladder tr.hi td.num { color: var(--tool-text); }
+
+/* ---- per-dish derivation ---- */
+.deriv { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  padding: 14px 16px; margin: 12px 0; border-left: 3px solid var(--tool); }
+.deriv.bad { border-left-color: var(--bad); }
+.deriv h4 { margin: 0 0 3px; font-size: .98rem; display: flex; gap: 9px; flex-wrap: wrap; align-items: baseline; }
+.deriv .meta { font-size: .8rem; color: var(--ink-3); margin: 0 0 10px; }
+.deriv ol { margin: 0; padding-left: 20px; }
+.deriv li { font-size: .84rem; color: var(--ink-2); margin: 5px 0; line-height: 1.5; }
+.deriv li.bad { color: var(--bad); }
+.deriv .tot { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line);
+  font-size: .9rem; font-variant-numeric: tabular-nums; }
+.deriv .alg { margin: 8px 0 0; font-size: .8rem; color: var(--ink-3); }
+
+/* ---- bill-of-materials editor ---- */
+table.bom { min-width: 820px; }
+table.bom input, table.bom select { font: inherit; font-size: .82rem; width: 100%; box-sizing: border-box;
+  padding: 6px 8px; border-radius: 7px; border: 1px solid var(--line-2);
+  background: var(--surface); color: var(--ink); }
+table.bom input:focus, table.bom select:focus { outline: 2px solid var(--tool); outline-offset: 1px; }
+table.bom td { vertical-align: top; }
+table.bom td.qty { width: 92px; }
+table.bom td.unit { width: 108px; }
+table.bom td.batch { width: 92px; }
+
+/* ---- yield rows in the ingredient form ---- */
+.yrow { display: grid; grid-template-columns: 1.1fr 92px 1.4fr; gap: 10px; margin: 0 0 8px; }
+.yrow input { font: inherit; font-size: .85rem; width: 100%; box-sizing: border-box; padding: 8px 10px;
+  border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+.yrow input:focus { outline: 2px solid var(--tool); outline-offset: 1px; }
+
+/* ---- tax cards ---- */
+.taxcard { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  padding: 15px 17px; margin: 0 0 14px; border-top: 3px solid var(--warn); }
+.taxcard.confirmed { border-top-color: var(--ok); }
+.taxcard h3 { margin: 0 0 4px; font-size: 1rem; }
+.taxcard .inst { font-size: .82rem; color: var(--ink-2); margin: 0 0 6px; }
+.taxcard .note2 { font-size: .82rem; color: var(--ink-3); margin: 0 0 12px; }
+.taxcard .fields { display: grid; grid-template-columns: 110px 1fr auto; gap: 10px; align-items: end; }
+.taxcard .fields .field { margin: 0; }
+
+.toggles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 0 0 14px; }
+.toggles label { display: flex; gap: 9px; align-items: baseline; font-size: .87rem; color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; background: var(--surface-2); cursor: pointer; }
+.toggles label input { margin: 0; flex: none; }
+
+#data-file { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 26ch; }
+#data-file-full { overflow-wrap: anywhere; white-space: pre-wrap; font-family: var(--mono); font-size: .8rem; }
+
+.reasons { list-style: none; padding: 0; margin: 0; }
+.reasons li { font-size: .86rem; color: var(--ink-2); padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.55; }
+
+@media (max-width: 680px) {
+  .row2, .row3 { grid-template-columns: 1fr; }
+  .counts .c { flex-basis: calc(50% - 5px); }
+  .yrow { grid-template-columns: 1fr; }
+  .taxcard .fields { grid-template-columns: 1fr; }
+  #data-file { display: none; }
+  .brand .tag { display: none; }
+}
+
+@media print {
+  .tabs, .flash, .btnrow, .toggles, #ing-form, #dish-form, #event-form { display: none; }
+  .panel { border: none; padding: 0; margin: 0; }
+  .deriv, .stamp { break-inside: avoid; }
+  .hero .lede, .hero .who { display: none; }
+  .panel p.hint { display: none; }
+}

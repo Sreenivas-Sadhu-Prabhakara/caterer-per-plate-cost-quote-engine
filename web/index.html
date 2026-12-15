@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Caterer Per-Plate Cost &amp; Quote Engine · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Per-Plate Cost &amp; Quote <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your price book is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Catering &amp; events · India and the Philippines</p>
+    <h1>What does a plate actually cost, from the ingredients up?</h1>
+    <p class="lede">Enter each ingredient in the pack you buy it in, what you last paid for that pack, and the losses between the pack and the plate. This works out what has to be bought, what a plate costs, and what it should be quoted at — and shows every step. It invents no price and no yield: an ingredient with no price against it says so and leaves the dish incomplete. It never costs nothing.</p>
+    <div class="who">
+      <span class="pill">Caterers, banquet cooks, cloud kitchens quoting events</span>
+      <span class="pill reg">GST (IN) · VAT / percentage tax (PH) · FSSAI · FDA</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="quote" aria-pressed="true">The quote</button>
+    <button type="button" data-tab="book" aria-pressed="false">Price book</button>
+    <button type="button" data-tab="dishes" aria-pressed="false">Dishes</button>
+    <button type="button" data-tab="event" aria-pressed="false">The event</button>
+    <button type="button" data-tab="tax" aria-pressed="false">Tax &amp; rules</button>
+    <button type="button" data-tab="data" aria-pressed="false">Data &amp; scope</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── the quote ───────── -->
+  <section class="card panel" id="panel-quote">
+    <div id="quote-stamp"></div>
+
+    <div class="result-primary" id="quote-headline">
+      <span class="k">Price a plate</span>
+      <span class="v">—</span>
+      <span class="sub">Add ingredients and a dish, or load the worked example under Data &amp; scope.</span>
+    </div>
+
+    <div class="counts" id="quote-counts"></div>
+
+    <h3 class="sub">How the plate price was built</h3>
+    <div class="tablewrap">
+      <table class="breakdown" id="quote-ladder"></table>
+    </div>
+
+    <h3 class="sub">Every plate, ingredient by ingredient</h3>
+    <p class="hint">Quantity on the plate, the yield between the pack and the plate, what has to be bought, and what that costs. This is the derivation a customer gets when they ask why a plate costs what it costs.</p>
+    <div id="quote-derivations"></div>
+
+    <h3 class="sub">What has to be bought</h3>
+    <p class="hint">The same arithmetic added the other way round, so the shopping list and the plate cost can never disagree. Quantities are the raw quantities <em>after</em> the yield has been applied — what you take to the market, not what reaches the plate.</p>
+    <div class="tablewrap">
+      <table class="breakdown board" id="quote-shopping"></table>
+    </div>
+
+    <h3 class="sub">Reconciliation</h3>
+    <p class="hint">Where every rounded paisa went. Each line here is asserted by a test in <code>internal/costing</code>.</p>
+    <ul class="reasons" id="quote-reconciliation"></ul>
+
+    <div class="btnrow">
+      <a class="btn" id="dl-costing" href="api/costing.csv" download>Download the costing sheet (CSV)</a>
+      <a class="btn" id="dl-shopping" href="api/shopping.csv" download>Download the shopping list (CSV)</a>
+      <button class="btn ghost" type="button" data-print>Print or save the quote as PDF</button>
+    </div>
+  </section>
+
+  <!-- ───────── price book ───────── -->
+  <section class="card panel" id="panel-book" hidden>
+    <h2>Price book</h2>
+    <p class="hint">One line per thing you buy. The <strong>pack</strong> is what the supplier delivers and the <strong>price</strong> is what one of those packs cost you. The yield is what is left of it by the time it reaches a plate. Both are yours: this tool ships no market rate and no kitchen yield, because a kilo of onions is not one price across two countries and a trim loss is your butcher's, not a constant.</p>
+    <div id="book-unpriced"></div>
+    <div class="tablewrap">
+      <table class="breakdown board" id="book-table"></table>
+    </div>
+
+    <h3 class="sub" id="ing-form-title">Add an ingredient</h3>
+    <form id="ing-form" autocomplete="off">
+      <input type="hidden" id="ing-key" value="">
+      <div class="row2">
+        <div class="field">
+          <label for="ing-name">Name</label>
+          <div class="inp"><input type="text" id="ing-name" required maxlength="120" placeholder="Mutton, shoulder, bone-in"></div>
+        </div>
+        <div class="field">
+          <label for="ing-group">Group <span class="hint">how your market list is ordered</span></label>
+          <div class="inp"><input type="text" id="ing-group" maxlength="60" placeholder="Meat"></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="ing-pack-label">What the supplier calls the pack</label>
+          <div class="inp"><input type="text" id="ing-pack-label" maxlength="60" placeholder="25 kg sack"></div>
+        </div>
+        <div class="field">
+          <label for="ing-pack-size">What ONE pack contains <span class="hint">a sack is not a unit — it has no size</span></label>
+          <div class="inp"><input type="text" id="ing-pack-size" required placeholder="25"></div>
+        </div>
+        <div class="field">
+          <label for="ing-pack-unit">In</label>
+          <select id="ing-pack-unit"></select>
+        </div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="ing-unpriced"> <span>No price entered yet — I have not been to the market. The tool will report this line as uncosted rather than costing it at nothing.</span></label>
+      </div>
+      <div class="row3" id="ing-price-row">
+        <div class="field">
+          <label for="ing-price">Price of ONE pack</label>
+          <div class="inp has-pre"><span class="pre" id="ing-price-sym">₹</span><input type="text" id="ing-price" placeholder="1350.00"></div>
+        </div>
+        <div class="field">
+          <label for="ing-price-source">Where the price came from</label>
+          <div class="inp"><input type="text" id="ing-price-source" maxlength="120" placeholder="Butcher's bill 412 / Kalasipalya mandi"></div>
+        </div>
+        <div class="field">
+          <label for="ing-price-date">When you paid it</label>
+          <div class="inp"><input type="date" id="ing-price-date"></div>
+        </div>
+      </div>
+      <h4 class="sub">Yield: what is left of it by the time it reaches a plate</h4>
+      <p class="hint">In the order it happens to the ingredient. 75% for bone and trim, then 70% for cooking, gives 52.5% — so 150 g of cooked meat on a plate needs 286 g bought. A yield <em>above</em> 100% is real and allowed: rice and dal come out heavier than they went in. Leave it empty if what you buy is what reaches the plate. <strong>Say where each figure came from.</strong> A yield nobody can account for is the quiet way a plate gets under-costed.</p>
+      <div id="ing-yield-rows"></div>
+      <div class="field">
+        <label for="ing-note">Note</label>
+        <div class="inp"><input type="text" id="ing-note" maxlength="200" placeholder="Supplier, grade, anything you want on the costing sheet"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save the ingredient</button>
+        <button class="btn ghost" type="button" id="ing-reset">Clear the form</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── dishes ───────── -->
+  <section class="card panel" id="panel-dishes" hidden>
+    <h2>Dishes and their bill of materials</h2>
+    <p class="hint">Quantities here are what reaches the <strong>plate</strong> — finished, cooked, trimmed. What has to be bought is worked out from that through the ingredient's yield, so never type the raw quantity here or the yield is counted twice.</p>
+    <div class="tablewrap">
+      <table class="breakdown board" id="dish-table"></table>
+    </div>
+
+    <h3 class="sub" id="dish-form-title">Add a dish</h3>
+    <form id="dish-form" autocomplete="off">
+      <input type="hidden" id="dish-key" value="">
+      <div class="row3">
+        <div class="field">
+          <label for="dish-name">Name</label>
+          <div class="inp"><input type="text" id="dish-name" required maxlength="120" placeholder="Mutton biryani"></div>
+        </div>
+        <div class="field">
+          <label for="dish-course">Course</label>
+          <div class="inp"><input type="text" id="dish-course" maxlength="60" placeholder="Main"></div>
+        </div>
+        <div class="field">
+          <label for="dish-takeup">Share of guests who take it <span class="hint">nobody takes three mains</span></label>
+          <div class="inp"><input type="text" id="dish-takeup" value="100" placeholder="60"><span class="suf">%</span></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="dish-allergens">Allergen and dietary note <span class="hint">your own declaration, carried onto the quote unchanged</span></label>
+        <div class="inp"><input type="text" id="dish-allergens" maxlength="200" placeholder="Contains dairy. Cooked in a kitchen that also handles nuts."></div>
+      </div>
+      <p class="note" id="allergen-note"></p>
+
+      <h4 class="sub">Ingredients</h4>
+      <p class="hint"><strong>Scaling.</strong> <em>Per portion</em> multiplies by the portions served — right for anything that lands on a plate. <em>Per event</em> is a fixed quantity however many come: the saffron steeping, the tempering for the pot. <em>Per batch</em> steps up a kadai at a time, rounded up to whole batches. Seasonings and oils genuinely do not scale the way proteins do, so nothing here assumes they do.</p>
+      <div class="tablewrap">
+        <table class="breakdown bom" id="bom-table"></table>
+      </div>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="bom-add">Add an ingredient line</button>
+      </div>
+      <div class="field">
+        <label for="dish-note">Note</label>
+        <div class="inp"><input type="text" id="dish-note" maxlength="200"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save the dish</button>
+        <button class="btn ghost" type="button" id="dish-reset">Clear the form</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── the event ───────── -->
+  <section class="card panel" id="panel-event" hidden>
+    <h2>The event being quoted</h2>
+    <form id="event-form" autocomplete="off">
+      <div class="row3">
+        <div class="field">
+          <label for="ev-name">Event</label>
+          <div class="inp"><input type="text" id="ev-name" maxlength="120" placeholder="Rao wedding reception"></div>
+        </div>
+        <div class="field">
+          <label for="ev-client">Client</label>
+          <div class="inp"><input type="text" id="ev-client" maxlength="120"></div>
+        </div>
+        <div class="field">
+          <label for="ev-date">Date</label>
+          <div class="inp"><input type="date" id="ev-date"></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="ev-venue">Venue</label>
+          <div class="inp"><input type="text" id="ev-venue" maxlength="120"></div>
+        </div>
+        <div class="field">
+          <label for="ev-heads">Guests</label>
+          <div class="inp"><input type="number" id="ev-heads" min="1" max="100000" step="1" value="100" required></div>
+        </div>
+        <div class="field">
+          <label for="ev-currency">Currency</label>
+          <select id="ev-currency">
+            <option value="INR">₹ Indian rupees (paise)</option>
+            <option value="PHP">₱ Philippine pesos (centavos)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="ev-markup">Markup on cost <span class="hint">cost plus this much</span></label>
+          <div class="inp"><input type="text" id="ev-markup" value="40" placeholder="40"><span class="suf">%</span></div>
+        </div>
+        <div class="field">
+          <label for="ev-step">Round the plate price up to <span class="hint">1 leaves it exactly as the arithmetic gave it</span></label>
+          <div class="inp has-pre"><span class="pre" id="ev-step-sym">₹</span><input type="text" id="ev-step" value="5.00"></div>
+        </div>
+        <div class="field">
+          <label for="ev-tax">Tax line</label>
+          <select id="ev-tax"></select>
+        </div>
+      </div>
+      <h4 class="sub">Menu for this event</h4>
+      <p class="hint">Tick the dishes. Each one is costed at its own share of the headcount.</p>
+      <div class="toggles" id="ev-dishes"></div>
+      <div class="field">
+        <label for="ev-note">Note</label>
+        <div class="inp"><input type="text" id="ev-note" maxlength="200"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save and re-cost</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── tax & rules ───────── -->
+  <section class="card panel" id="panel-tax" hidden>
+    <h2>Tax on a catering supply</h2>
+    <p class="hint"><strong>This tool ships no tax rate, no HSN code and no SAC code.</strong> The rate on catering is not one rate in either market, and it has been changed more than once. What is here is the instrument where the rate is prescribed, and a box for the figure your own accountant confirms. Until a rate is confirmed, every quote is stamped DRAFT and says why.</p>
+    <div id="tax-cards"></div>
+
+    <h2>Food safety</h2>
+    <p class="note" id="fssai-note"></p>
+    <p class="note" id="fda-note"></p>
+
+    <h2>What this tool does not do</h2>
+    <p class="hint">Three other tools in this catalog cover the neighbouring jobs. Their addresses are plain text: copy them into your own browser. This tool makes no outbound request of any kind.</p>
+    <div class="featgrid" id="companions"></div>
+  </section>
+
+  <!-- ───────── data & scope ───────── -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>Your data file</h2>
+    <p class="hint">Everything you enter lives in one JSON file on this machine, written with owner-only permissions. It holds what you pay your suppliers and what your kitchen actually yields, which is nobody else's business. Back it up by copying that one file.</p>
+    <p class="note" id="data-file-full"></p>
+
+    <h2>The worked example</h2>
+    <p class="hint">A small book and two dishes, so the arithmetic can be seen working before you type a figure of your own. <strong>Every figure in it is an example and nothing more</strong> — not a market rate, not your kitchen's yield. Any quote that leans on one is stamped DRAFT with the reason named. An empty book is the correct state of this tool: an authoritative-looking wrong price is far worse than a blank line you have to fill.</p>
+    <div class="btnrow">
+      <button class="btn" type="button" id="load-example">Load the worked example</button>
+      <button class="btn ghost" type="button" id="clear-example">Clear every figure the tool shipped</button>
+    </div>
+
+    <h2>How figures are rounded</h2>
+    <p class="note" id="rounding-note"></p>
+
+    <h2>Scope and accuracy</h2>
+    <div class="note">
+      <p><strong>Two kinds of figure are not this tool's to invent, and it does not.</strong> Ingredient prices move weekly and differ by city. Kitchen yields — trim, peel, bone, cooking loss — depend on your supplier, the grade in the sack this week, your pot and your flame. Both are yours, entered against the market or invoice they came from. The arithmetic between them is this tool's, and it is tested.</p>
+      <p><strong>A conversion this tool cannot make, it refuses.</strong> Oil bought by the litre cannot price a recipe line written in grams, and a tray of thirty eggs says nothing about what thirty eggs weigh. Those lines are reported as uncosted, by name, rather than converted on a density the tool has no business inventing.</p>
+      <p><strong>It quotes nothing it cannot attribute.</strong> No tax rate, no HSN or SAC code, no notification number, and no menu-labelling or allergen requirement. FSSAI and FDA Philippines are real and named; what they require of you is on your own licence and in the current regulations, not in here. Anything in an allergen field is your own declaration about your own kitchen, carried onto the quote unchanged.</p>
+      <p><strong>It does not do the rest of the event.</strong> Staffing, transport, hire, the advance and the balance, the banquet event order — all of that is a different tool's job, named under Tax &amp; rules. This one answers the question those tools start from: what does a plate cost.</p>
+      <p>Nothing leaves your machine. The interface is embedded in the binary, the tool binds to the loopback address, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no update check, no third-party script or font, and no price feed. There is not going to be a price feed: a market rate this tool fetched would be a rate you could not check.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span id="foot-version"></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

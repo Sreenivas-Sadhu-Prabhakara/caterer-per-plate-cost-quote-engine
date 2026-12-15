@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Caterer Per-Plate Cost &amp; Quote Engine · Open MSME</title>
+<meta name="description" content="A free, single-binary tool that costs a catering menu from an ingredient bill of materials: your pack prices, your kitchen yields, explicit pack-to-recipe conversion, per-plate cost and a marked-up quote with a tax line you confirm. For caterers and cloud kitchens in India and the Philippines.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Per-Plate Cost &amp; Quote <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Catering &amp; events · India and the Philippines</p>
+    <h1>What does a plate actually cost, from the ingredients up?</h1>
+    <p class="lede">A caterer quotes per plate. The plate cost behind that quote is usually a remembered figure, and the remembered figure is nearly always low. This tool costs the menu from the ingredient bill of materials — your pack prices, your kitchen yields, the conversion between the sack you buy and the gram you cook — and shows every step of how it got to the number.</p>
+    <div class="who">
+      <span class="pill">Caterers, banquet cooks, tiffin units, cloud kitchens</span>
+      <span class="pill reg">CGST Act 2017 · NIRC 1997 as amended · FSS Act 2006 · FDA PH</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>The three things that make a plate cost wrong</h2>
+    <p>Nobody under-prices an event on purpose. It happens because the plate cost is built on three numbers that all drift in the same direction, quietly.</p>
+    <p><strong>Market prices.</strong> A kilo of onions is not one price across two countries, and it is not the same price this Friday as it was last. A plate costed on what mutton cost in September is a plate costed wrong in December, and nothing on the quote says so.</p>
+    <p><strong>Kitchen yields.</strong> A recipe is written in what reaches the plate; a market bill is written in what came through the door. Between them sit the peel, the trim, the bone and the water that cooks off. The direction of that arithmetic is the single most expensive thing to get wrong: a kitchen needing <strong>700 g of cooked chicken at a 70 per cent yield must buy 1 kg</strong>. Multiply instead of dividing and you get 490 g — you under-buy by nearly a third, and the plate costs thirty per cent less than it really does, which reads as a healthy margin right up to the day of the event.</p>
+    <p><strong>The pack-to-recipe conversion.</strong> Recipes are in grams and millilitres; purchases are in kilos, litres, sacks, crates and trays. A 25 kg sack costed as though it were a kilo under-states that line by twenty-five times. And some conversions cannot be made at all: a litre of oil is not a kilo of oil without a density, and a tray of thirty eggs says nothing about what thirty eggs weigh.</p>
+
+    <h2>What the tool does about each of them</h2>
+
+    <h3>It does not invent prices or yields. At all.</h3>
+    <p>This is the part worth being plain about. <strong>This tool ships no market rate and no kitchen yield.</strong> Both are entered by the operator, in one documented data file, against the invoice or market the figure came from and the date it was paid. A price with no date against it is flagged; a price more than three weeks old is flagged; a yield step with no source recorded is flagged.</p>
+    <p>There is a worked example — a small book and two dishes — so the arithmetic can be seen working before anybody types a figure of their own. Every figure in it is marked <strong>EXAMPLE</strong>, the interface paints that loudly, and any quote that leans on one is stamped <strong>DRAFT</strong> with the reason named. Clearing it is one button.</p>
+    <p>An empty price book is the correct state of this tool on a fresh install. An authoritative-looking wrong price is far worse than a blank line the operator has to fill.</p>
+
+    <h3>An unpriced ingredient reports "no price entered". It never costs nothing.</h3>
+    <p>If an ingredient has no price against it, the line is <em>not costed</em>: it is named on the dish, named in the draft reasons, named in the downloaded sheet, and the dish total is labelled <strong>AT LEAST</strong> rather than presented as finished. A quantity to buy is still worked out, because the thing still has to be bought. What never happens is the line quietly contributing nought and the quote going out light — which is the exact failure this tool exists to stop.</p>
+
+    <h3>Yields apply in one direction, in a chain, and a gain is allowed</h3>
+    <p>Each ingredient carries the losses between the pack and the plate, in the order they happen: 75 per cent for bone and trim, then 70 per cent for cooking, which is 52.5 per cent to the plate. The tool always divides — 150 g of cooked meat on a plate needs 285.7 g bought — and the division rounds <strong>up</strong>, because a kitchen that buys 999 g where it needed 1000 g is short.</p>
+    <p>A yield <em>above</em> 100 per cent is real and handled: rice and dried pulses come out heavier than they went in. At a 250 per cent yield, 220 g of cooked rice on the plate needs 88 g of raw rice.</p>
+
+    <h3>Conversions it cannot make, it refuses</h3>
+    <p>The pack is described by what <em>one pack contains</em> — 25 kg, 1 litre, 30 pieces — because a sack is not a unit: it has no size. Pricing then falls out of that: 180 g of a ₹1,350 sack of 25 kg is ₹9.72; 15 ml of a ₹140 litre is ₹2.10; one egg out of a ₹210 tray of thirty is ₹7.00.</p>
+    <p>Across measures, the tool stops. Asking for 250 g of egg against a tray of thirty, or for grams of oil against a tin sold by the litre, is refused by name — <em>"this tool will not convert between them, because that needs a density or a piece weight it has no business inventing"</em> — and the line is reported as uncosted. There is no silent fallback.</p>
+
+    <h3>Not everything scales with the headcount</h3>
+    <p>Proteins do: 180 g of mutton a plate is 180 g a plate at fifty guests and at five hundred. Seasonings and oils do not, or not like that — a kadai of biryani for eighty takes nothing like four times the whole spice of a kadai for twenty, because a good part of the spice is seasoning the pot rather than the portion.</p>
+    <p>So every line of the bill of materials says how it scales, and the quote shows it:</p>
+    <ul>
+      <li><strong>Per portion</strong> — multiplies by the portions served.</li>
+      <li><strong>Per event</strong> — a fixed quantity however many come: the saffron steeping, the garnish tray.</li>
+      <li><strong>Per batch</strong> — steps up a kadai at a time, rounded up to whole batches. Ninety-five portions at forty a batch is three batches, not two and a bit.</li>
+    </ul>
+    <p>Each dish also carries a <strong>take-up</strong>: the share of guests who actually take it. On a buffet with three mains, nobody takes three mains.</p>
+
+    <h2>A worked example, end to end</h2>
+    <p>250 guests, two dishes, a 40 per cent markup on cost, rounded up to a ₹5 step, with GST at a rate the operator confirmed with their accountant. Every figure here is an example, and the tool stamps it DRAFT for exactly that reason.</p>
+<pre>Mutton biryani   150 portions (60% take-up)   ₹37,356.84   ₹249.05 a portion
+Chicken adobo    100 portions (40% take-up)    ₹5,310.60    ₹53.11 a portion
+
+Bill of materials                     ₹42,667.44
+÷ 250 guests, rounded up                 ₹170.67 a plate   (over-recovers ₹0.06 across the event)
++ 40.00% markup on cost                  ₹238.94
+rounded up to a ₹5.00 step               ₹240.00   ← the quoted plate
+margin on the selling price               28.88%
+× 250 guests                          ₹60,000.00
+GST at 5.00% (confirmed by the operator)  ₹3,000.00
+Event total                           ₹63,000.00</pre>
+    <p>And the derivation behind one line of it, which is what the customer gets when they ask why a plate costs what it costs:</p>
+<pre>Mutton, shoulder, bone-in: 150 g per portion × 150 portions = 22.5 kg on the plate;
+at 52.50% yield (bone and trim 75.00% then cook 70.00%) buy 42.857 kg;
+42.858 of a 1 kg at ₹780.00 per kg = ₹33,428.57
+
+Whole spice mix: 55 g per batch of 40 portions × 4 batches for 150 portions = 220 g;
+no yield loss, buy 220 g; 0.22 of a 1 kg at ₹900.00 per kg = ₹198.00
+
+Saffron: 1.5 g for the whole event × one fixed quantity = 1.5 g;
+1.5 of a 1 g pack at ₹500.00 per g = ₹750.00</pre>
+    <p>Notice the second and third lines. Four kadais of spice for 150 portions, not 150 portions' worth; and the saffron is the same whoever comes.</p>
+
+    <h2>A markup on cost is not a margin on the price</h2>
+    <p>A 40 per cent markup on cost leaves a 28.57 per cent margin on the selling price. They are different numbers, caterers quote both, and confusing them is a real way to lose money. The tool prices by markup on cost and <em>reports</em> the margin beside it, on the same screen.</p>
+
+    <h2>Money, rounding and what reconciles to what</h2>
+    <p>All money is held as <strong>integer minor units</strong> — paise, centavos — and all rates as basis points. No currency figure goes through a binary float anywhere, including on its way to the screen.</p>
+    <ul>
+      <li>Money rounds <strong>half away from zero</strong>.</li>
+      <li>Quantities to buy, and the per-plate cost recovery, round <strong>UP</strong> — never down.</li>
+      <li>Where a total is divided by the headcount, the share <strong>floors</strong> and the remaining paise are reported, never dropped.</li>
+    </ul>
+    <p>Per-plate division is where residue appears, so the quote states its own reconciliation in words and every line of it is asserted by a test:</p>
+    <ul>
+      <li>plate price × headcount <strong>is</strong> the subtotal, exactly;</li>
+      <li>subtotal + tax <strong>is</strong> the total, exactly;</li>
+      <li>per-plate food cost × headcount <strong>covers</strong> the bill of materials, and the over-recovery — never more than one minor unit a head — is named and stays in the caterer's margin;</li>
+      <li>per-plate tax share × headcount + the remainder <strong>is</strong> the tax.</li>
+    </ul>
+    <p>Tax is worked out <strong>once on the subtotal</strong>, not plate by plate, which is how it appears on an invoice. The per-plate tax figure shown is that number divided by the headcount, and the tool says so.</p>
+
+    <h2>The rules it names, and the rates it refuses to state</h2>
+
+    <h3>GST on a catering supply (India)</h3>
+    <p>The <strong>Central Goods and Services Tax Act, 2017</strong>, and the rate notification for services made under it — <strong>Notification No. 11/2017-Central Tax (Rate), as amended</strong> — are where the rate for a service is prescribed. <strong>This tool states no rate.</strong> The rate turns on what the supply actually is: outdoor catering at the customer's premises, a supply from a restaurant, a canteen contract, a supply at premises with a declared room tariff above a threshold — and on whether input tax credit comes with it. Those rates have been amended more than once since 2017. The tool asks you for the figure your accountant confirms, and records who confirmed it.</p>
+    <p><strong>No HSN or SAC code appears anywhere in this tool.</strong> A wrong SAC on a quote becomes a wrong SAC on an invoice, and the code for a catering supply depends on what the supply is.</p>
+
+    <h3>VAT or percentage tax (Philippines)</h3>
+    <p>The <strong>National Internal Revenue Code of 1997, as amended</strong> — including by <strong>Republic Act No. 10963 (the TRAIN Act)</strong> — governs VAT on the sale of services, the registration threshold, and the percentage tax that applies below it. <strong>This tool states neither the rate nor the threshold.</strong> Whether you charge VAT at all depends on your registration, and below the threshold it is a different rate on a different base. You enter what your accountant or your RDO confirms.</p>
+
+    <h3>Until the rate is confirmed, the quote is a DRAFT</h3>
+    <p>This is structural, not a footnote. A tax line that has not been confirmed with a source stamps the whole quote DRAFT, names the reason on its face, and writes the reason into the downloaded sheet. A rate of nought is <em>not</em> read as "no tax is due". There is a separate, explicit "no tax line on this quote" option for the case where you have decided on advice that none applies, and the quote says that is what happened.</p>
+
+    <h3>Food safety: named, not invented</h3>
+    <p>The <strong>Food Safety and Standards Authority of India (FSSAI)</strong>, under the <strong>Food Safety and Standards Act, 2006</strong>, licenses and registers food businesses including caterers. In the Philippines the <strong>Food and Drug Administration (FDA Philippines)</strong> regulates food products, and local government health offices license food establishments and food handlers. Both are named in the tool, with a pointer to your own licence conditions.</p>
+    <p>What the tool does <strong>not</strong> do is state a menu-labelling or allergen requirement, because what applies to you depends on your establishment, on what you serve and on whether it is packaged. Anything written in an allergen or dietary field is <strong>the caterer's own declaration about their own kitchen</strong>, carried onto the quote unchanged. The tool derives nothing from it and checks nothing against the bill of materials. Cross-contact in a shared kitchen is yours to assess and to state.</p>
+
+    <h2>What this tool deliberately does not do</h2>
+    <p>Three other tools in this catalog cover the neighbouring jobs, and duplicating them here would be two places for the same figures to go out of date.</p>
+<pre>Catering Quote &amp; BEO Builder — the event around the plate: overage, staffing and
+its wage cost, transport and hire, the advance and the balance, and a banquet
+event order with prep sheets, stations and a timeline.
+  https://sreenivas-sadhu-prabhakara.github.io/catering-quote-beo-builder/
+
+Menu Engineering Matrix — each a-la-carte dish's plate cost against how many you
+sold: stars, plowhorses, puzzles and dogs. This tool is where that plate cost
+comes from.
+  https://sreenivas-sadhu-prabhakara.github.io/menu-engineering-matrix/
+
+Per-Brand Cloud-Kitchen P&amp;L — one kitchen's shared rent, labour and prep split
+across several virtual brands. Food cost per brand is an input there; it is an
+output here.
+  https://sreenivas-sadhu-prabhakara.github.io/per-brand-cloud-kitchen-pnl/</pre>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+<pre># build it once, then run the binary anywhere
+go build -o caterer-per-plate-cost-quote-engine .
+./caterer-per-plate-cost-quote-engine
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./caterer-per-plate-cost-quote-engine -addr 127.0.0.1:8137 -data ~/plate-costs.json
+
+# the checks
+gofmt -l . ; go vet ./... ; go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>. Start with <strong>Data &amp; scope → Load the worked example</strong>, then clear it and enter your own figures.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds your price book, your yields, your recipes and the event you are quoting — the one documented home of the two things this tool will not invent. It is written with owner-only permissions and written atomically, to a temporary file in the same directory and then renamed into place, so an interrupted write cannot corrupt what you already had. Back it up by copying that one file; it is readable by you and by anyone with your user account on this machine, and by nobody else.</p>
+    <p>What a caterer pays their suppliers, and what their kitchen actually yields, is commercially sensitive. Nothing leaves your machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and <strong>no price feed</strong>. There is not going to be a price feed: a market rate this tool fetched would be a rate you could not check.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>A price book that is yours</h3>
+        <p>Pack, pack size, what you paid, where the price came from and when. The tool nudges when a price is undated or more than three weeks old, and never updates one itself.</p>
+      </div>
+      <div class="feat">
+        <h3>Yield chains with sources</h3>
+        <p>Trim then cook, in the order they happen, each with the figure's source against it. Applied by dividing, rounded up, with gains above 100 per cent handled.</p>
+      </div>
+      <div class="feat">
+        <h3>Explicit pack conversion</h3>
+        <p>A sack is not a unit. One pack is described by what it contains, and a conversion across measures is refused by name rather than guessed on a density.</p>
+      </div>
+      <div class="feat">
+        <h3>Scaling that is not assumed</h3>
+        <p>Per portion, per event, or per batch with whole-batch rounding. Seasonings do not scale the way proteins do, and the quote says which is which.</p>
+      </div>
+      <div class="feat">
+        <h3>Take-up per dish</h3>
+        <p>The share of guests who actually take each dish, rounded up to whole plates, so a buffet with three mains is not costed as three mains a head.</p>
+      </div>
+      <div class="feat">
+        <h3>Every plate shows its derivation</h3>
+        <p>Ingredients, quantities, yields, pack conversion, markup — in words, on the screen, in the printout and in the CSV.</p>
+      </div>
+      <div class="feat">
+        <h3>A shopping list that cannot disagree</h3>
+        <p>The same arithmetic added the other way round, in raw quantities after the yield, with what each line is used in.</p>
+      </div>
+      <div class="feat">
+        <h3>The DRAFT stamp is structural</h3>
+        <p>An unpriced line, an example figure or an unconfirmed tax rate each stamp the quote DRAFT and name themselves. The tool does not clear them for you.</p>
+      </div>
+      <div class="feat">
+        <h3>Reconciliation in words</h3>
+        <p>Where every rounded paisa went, stated on the quote and asserted by tests, so the per-plate figure and the event total can be checked by eye.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><strong>This tool knows only what you typed in.</strong> A price you have not entered cannot be used, a yield you guessed stays a guess, and an ingredient you have not priced is reported as uncosted rather than costed at nothing.</p>
+      <p>It is a costing aid. It is not tax advice, it is not a filing service, it submits nothing on your behalf, and it is connected to no government system. Confirm every tax rate with your own accountant, and every licensing and labelling requirement with FSSAI, the FDA, or your city or municipal health office, before you rely on anything here.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
