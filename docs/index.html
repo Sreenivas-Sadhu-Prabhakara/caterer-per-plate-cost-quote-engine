@@ -73,7 +73,7 @@
 
     <h2>A worked example, end to end</h2>
     <p>250 guests, two dishes, a 40 per cent markup on cost, rounded up to a ₹5 step, with GST at a rate the operator confirmed with their accountant. Every figure here is an example, and the tool stamps it DRAFT for exactly that reason.</p>
-<pre>Mutton biryani   150 portions (60% take-up)   ₹37,356.84   ₹249.05 a portion
+<pre tabindex="0">Mutton biryani   150 portions (60% take-up)   ₹37,356.84   ₹249.05 a portion
 Chicken adobo    100 portions (40% take-up)    ₹5,310.60    ₹53.11 a portion
 
 Bill of materials                     ₹42,667.44
@@ -85,7 +85,7 @@ margin on the selling price               28.88%
 GST at 5.00% (confirmed by the operator)  ₹3,000.00
 Event total                           ₹63,000.00</pre>
     <p>And the derivation behind one line of it, which is what the customer gets when they ask why a plate costs what it costs:</p>
-<pre>Mutton, shoulder, bone-in: 150 g per portion × 150 portions = 22.5 kg on the plate;
+<pre tabindex="0">Mutton, shoulder, bone-in: 150 g per portion × 150 portions = 22.5 kg on the plate;
 at 52.50% yield (bone and trim 75.00% then cook 70.00%) buy 42.857 kg;
 42.858 of a 1 kg at ₹780.00 per kg = ₹33,428.57
 
@@ -133,7 +133,7 @@ Saffron: 1.5 g for the whole event × one fixed quantity = 1.5 g;
 
     <h2>What this tool deliberately does not do</h2>
     <p>Three other tools in this catalog cover the neighbouring jobs, and duplicating them here would be two places for the same figures to go out of date.</p>
-<pre>Catering Quote &amp; BEO Builder — the event around the plate: overage, staffing and
+<pre tabindex="0">Catering Quote &amp; BEO Builder — the event around the plate: overage, staffing and
 its wage cost, transport and hire, the advance and the balance, and a banquet
 event order with prep sheets, stations and a timeline.
   https://sreenivas-sadhu-prabhakara.github.io/catering-quote-beo-builder/
@@ -150,7 +150,7 @@ output here.
 
     <h2>Install &amp; run</h2>
     <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
-<pre># build it once, then run the binary anywhere
+<pre tabindex="0"># build it once, then run the binary anywhere
 go build -o caterer-per-plate-cost-quote-engine .
 ./caterer-per-plate-cost-quote-engine
 

@@ -60,7 +60,7 @@
     <div class="counts" id="quote-counts"></div>
 
     <h3 class="sub">How the plate price was built</h3>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="quote-ladder"></table>
     </div>
 
@@ -70,7 +70,7 @@
 
     <h3 class="sub">What has to be bought</h3>
     <p class="hint">The same arithmetic added the other way round, so the shopping list and the plate cost can never disagree. Quantities are the raw quantities <em>after</em> the yield has been applied — what you take to the market, not what reaches the plate.</p>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown board" id="quote-shopping"></table>
     </div>
 
@@ -90,7 +90,7 @@
     <h2>Price book</h2>
     <p class="hint">One line per thing you buy. The <strong>pack</strong> is what the supplier delivers and the <strong>price</strong> is what one of those packs cost you. The yield is what is left of it by the time it reaches a plate. Both are yours: this tool ships no market rate and no kitchen yield, because a kilo of onions is not one price across two countries and a trim loss is your butcher's, not a constant.</p>
     <div id="book-unpriced"></div>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown board" id="book-table"></table>
     </div>
 
@@ -156,7 +156,7 @@
   <section class="card panel" id="panel-dishes" hidden>
     <h2>Dishes and their bill of materials</h2>
     <p class="hint">Quantities here are what reaches the <strong>plate</strong> — finished, cooked, trimmed. What has to be bought is worked out from that through the ingredient's yield, so never type the raw quantity here or the yield is counted twice.</p>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown board" id="dish-table"></table>
     </div>
 
@@ -185,7 +185,7 @@
 
       <h4 class="sub">Ingredients</h4>
       <p class="hint"><strong>Scaling.</strong> <em>Per portion</em> multiplies by the portions served — right for anything that lands on a plate. <em>Per event</em> is a fixed quantity however many come: the saffron steeping, the tempering for the pot. <em>Per batch</em> steps up a kadai at a time, rounded up to whole batches. Seasonings and oils genuinely do not scale the way proteins do, so nothing here assumes they do.</p>
-      <div class="tablewrap">
+      <div tabindex="0" class="tablewrap">
         <table class="breakdown bom" id="bom-table"></table>
       </div>
       <div class="btnrow">
@@ -315,5 +315,6 @@
 </footer>
 
 <script src="assets/app.js"></script>
+<script src="assets/ui.js"></script>
 </body>
 </html>
