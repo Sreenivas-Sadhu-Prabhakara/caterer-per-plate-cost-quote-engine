@@ -62,8 +62,8 @@ const DefaultPriceStep Money = 500
 //
 // This is deliberate and it is the trap this field is here to avoid. Tax on
 // catering is not one rate in either market: in India it differs by the setting
-// of the supply — a restaurant, outdoor catering, a canteen, a supply at
-// premises with a room tariff above a threshold — and the rates and the input
+// of the supply — a restaurant, outdoor catering, a canteen, a supply at a
+// hotel that is a "specified premises" — and the rates and the input
 // credit that goes with them have been changed more than once since 2017. The
 // tool therefore names the instrument where the rate is prescribed, and asks.
 //
@@ -95,14 +95,14 @@ func TaxParams() []TaxParam {
 			Label:      "GST on the catering supply (India)",
 			Market:     "IN",
 			Instrument: "Central Goods and Services Tax Act, 2017, and the rate notification for services made under it (Notification No. 11/2017-Central Tax (Rate), as amended)",
-			Note:       "The rate turns on what the supply IS — outdoor catering at the customer's premises, a supply from a restaurant, a canteen contract, or a supply at premises with a declared room tariff above a threshold — and whether input tax credit comes with it. Those rates have been amended more than once. This tool quotes none of them. Ask your accountant what rate applies to the supply you are quoting, enter it here, and record who told you. Check current rules.",
+			Note:       "The rate turns on what the supply IS — outdoor catering at the customer's premises, a supply from a restaurant, a canteen contract, or a supply at a hotel that is a \"specified premises\" for the financial year — and whether input tax credit comes with it. From 1 April 2025 a hotel is specified premises if it supplied any room above Rs 7,500 per unit per day in the previous financial year, or if it filed a declaration opting in (the definition of \"specified premises\" in paragraph 4(xxxvi) of Notification No. 11/2017-Central Tax (Rate), as amended with effect from 1 April 2025); until 31 March 2025 the test was a declared room tariff above Rs 7,500. Ask the hotel whether it is specified premises this financial year, not for its rate card. Those rates have been amended more than once. This tool quotes none of them. Ask your accountant what rate applies to the supply you are quoting, enter it here, and record who told you. Check current rules.",
 		},
 		{
 			Key:        "ph-vat",
 			Label:      "VAT or percentage tax on the catering supply (Philippines)",
 			Market:     "PH",
-			Instrument: "National Internal Revenue Code of 1997, as amended (including by Republic Act No. 10963, the TRAIN Act)",
-			Note:       "Whether you charge VAT at all depends on your registration: a VAT-registered caterer charges VAT on the gross receipts, and a caterer below the registration threshold is on percentage tax instead, which is a different rate on a different base. Neither rate nor threshold is stated here. Ask your accountant or your RDO, enter the rate, and record who told you. Check current rules.",
+			Instrument: "National Internal Revenue Code of 1997, as amended (including by Republic Act No. 10963, the TRAIN Act, and Republic Act No. 11976, the Ease of Paying Taxes Act)",
+			Note:       "Whether you charge VAT at all depends on your registration: a VAT-registered caterer charges VAT on gross sales — what is billed for services rendered, whether or not it has been collected — under section 108 as amended by Republic Act No. 11976, the Ease of Paying Taxes Act, from 22 January 2024 (before that the base was gross receipts, the cash collected), and a caterer below the registration threshold is on percentage tax instead, which is a different rate on a different base. Neither rate nor threshold is stated here. Ask your accountant or your RDO, enter the rate, and record who told you. Check current rules.",
 		},
 		{
 			Key:        "none",

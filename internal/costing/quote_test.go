@@ -318,3 +318,30 @@ func TestNewRegisterShipsNoFigures(t *testing.T) {
 		}
 	}
 }
+
+// A file saved before the 2025 GST and 2024 VAT wording changed keeps the
+// operator's rate and confirmation, but shows the current wording.
+func TestSavedTaxLineGetsCurrentWordingKeepsRate(t *testing.T) {
+	r := New()
+	confirmTax(t, r, "in-gst", 1800)
+	for i := range r.Taxes {
+		switch r.Taxes[i].Key {
+		case "in-gst":
+			r.Taxes[i].Note = "a supply at premises with a declared room tariff above a threshold"
+		case "ph-vat":
+			r.Taxes[i].Note = "a VAT-registered caterer charges VAT on the gross receipts"
+		}
+	}
+	r.Normalise()
+	gst, _ := FindTaxParam(r.Taxes, "in-gst")
+	if gst.Bp != 1800 || !gst.Confirmed || gst.ConfirmedBy != "our CA, in writing" {
+		t.Fatalf("the operator's rate and confirmation must survive a reload: %+v", gst)
+	}
+	if !strings.Contains(gst.Note, "specified premises") || !strings.Contains(gst.Note, "Rs 7,500") {
+		t.Fatalf("saved GST wording was not refreshed: %q", gst.Note)
+	}
+	vat, _ := FindTaxParam(r.Taxes, "ph-vat")
+	if !strings.Contains(vat.Note, "gross sales") || !strings.Contains(vat.Note, "11976") {
+		t.Fatalf("saved VAT wording was not refreshed: %q", vat.Note)
+	}
+}

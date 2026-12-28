@@ -9,29 +9,8 @@
 (function () {
   "use strict";
 
-  /* ---------- theme, same behaviour as the shared kit ---------- */
-  var root = document.documentElement;
-  function themeNow() {
-    var t = root.getAttribute("data-theme");
-    if (t) return t;
-    return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-  }
-  var themer = document.querySelector("[data-themer]");
-  function paintThemer() {
-    if (!themer) return;
-    var dark = themeNow() === "dark";
-    themer.textContent = dark ? "☀ Light" : "☾ Dark";
-    themer.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-  }
-  if (themer) {
-    paintThemer();
-    themer.addEventListener("click", function () {
-      var next = themeNow() === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("omsme-theme", next); } catch (e) { /* private mode */ }
-      paintThemer();
-    });
-  }
+  /* The Theme button is run by the shared assets/ui.js; a second handler here
+     would toggle it twice per click and leave it unchanged. */
 
   /* ---------- helpers ---------- */
   function $(id) { return document.getElementById(id); }
@@ -43,7 +22,7 @@
   }
   function clear(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
 
-  // option() always sets an explicit value. An <option> without one submits
+  // option() always sets an explicit value. An option element without one submits
   // its own label text, which is how a placeholder ends up in a data file.
   function option(value, label) {
     var o = document.createElement("option");

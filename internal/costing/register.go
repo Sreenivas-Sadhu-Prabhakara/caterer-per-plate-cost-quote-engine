@@ -73,6 +73,16 @@ func (r *Register) Normalise() {
 			r.Taxes = append(r.Taxes, s)
 		}
 	}
+	// The label, instrument and note are the tool's wording, not the user's:
+	// a file saved by an older build must show the current wording. The rate
+	// and who confirmed it are the user's and are left exactly as saved.
+	for i := range r.Taxes {
+		for _, s := range shipped {
+			if r.Taxes[i].Key == s.Key {
+				r.Taxes[i].Label, r.Taxes[i].Market, r.Taxes[i].Instrument, r.Taxes[i].Note = s.Label, s.Market, s.Instrument, s.Note
+			}
+		}
+	}
 	r.Book.Sort()
 	r.Menu.Sort()
 }
