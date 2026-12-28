@@ -345,3 +345,16 @@ func TestSavedTaxLineGetsCurrentWordingKeepsRate(t *testing.T) {
 		t.Fatalf("saved VAT wording was not refreshed: %q", vat.Note)
 	}
 }
+
+// Specified-premises status is fixed per financial year from the year before,
+// so a quote made in March for an April event needs next year's status, not
+// "this financial year".
+func TestSpecifiedPremisesAskedForTheEventsYear(t *testing.T) {
+	gst, err := FindTaxParam(TaxParams(), "in-gst")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(gst.Note, "this financial year") || !strings.Contains(gst.Note, "financial year in which the event falls") {
+		t.Fatalf("the GST note must ask about the event's financial year: %q", gst.Note)
+	}
+}
